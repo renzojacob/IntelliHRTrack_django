@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Employee Panel{% endblock %}
+
+{% block content %}
+<div class="flex">
+    <!-- Sidebar -->
+    <div class="w-64 bg-white shadow-md min-h-screen">
+        <div class="p-4">
+            <h2 class="text-lg font-semibold mb-4">Employee Panel</h2>
+            <ul class="space-y-2">
+                <li><a href="{% url 'employee_dashboard' %}" class="block py-2 px-4 hover:bg-blue-100 rounded">Dashboard</a></li>
+                <li><a href="{% url 'employee_attendance' %}" class="block py-2 px-4 hover:bg-blue-100 rounded">Attendance</a></li>
+                <li><a href="{% url 'employee_leave' %}" class="block py-2 px-4 hover:bg-blue-100 rounded">Leave</a></li>
+                <li><a href="{% url 'employee_payroll' %}" class="block py-2 px-4 hover:bg-blue-100 rounded">Payroll</a></li>
+                <li><a href="{% url 'employee_schedule' %}" class="block py-2 px-4 hover:bg-blue-100 rounded">Schedule</a></li>
+                <li><a href="{% url 'employee_analytics' %}" class="block py-2 px-4 hover:bg-blue-100 rounded">Analytics</a></li>
+                <li><a href="{% url 'employee_notification' %}" class="block py-2 px-4 hover:bg-blue-100 rounded">Notification</a></li>
+                <li><a href="{% url 'employee_user' %}" class="block py-2 px-4 hover:bg-blue-100 rounded">User Profile</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="flex-1 p-6">
+        {% block employee_content %}
+        {% endblock %}
+    </div>
+</div>
+{% endblock %}
